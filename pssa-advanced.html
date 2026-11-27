@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +32,7 @@
             margin: 0 auto;
             background: #ffffff;
             border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
             overflow: hidden;
             flex: 1;
             width: 100%;
@@ -72,7 +73,8 @@
             justify-content: center;
         }
 
-        select, input {
+        select,
+        input {
             padding: 12px 14px;
             font-size: 15px;
             font-family: 'Inter', sans-serif;
@@ -83,14 +85,21 @@
             transition: border-color 0.15s ease;
         }
 
-        select:focus, input:focus {
+        select:focus,
+        input:focus {
             outline: none;
             border-color: #0d9488;
-            box-shadow: 0 0 0 3px rgba(13,148,136,0.12);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
         }
 
-        select { flex: 0 0 150px; }
-        input { flex: 1; min-width: 200px; }
+        select {
+            flex: 0 0 150px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
 
         button {
             padding: 12px 32px;
@@ -132,8 +141,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         .results {
@@ -153,6 +167,8 @@
             border: 1px solid #e2e8f0;
             border-radius: 8px;
             padding: 24px;
+            min-width: 0;
+            /* let grid cards shrink on narrow screens instead of being clipped */
         }
 
         .card h3 {
@@ -201,7 +217,8 @@
             font-size: 0.88em;
         }
 
-        th, td {
+        th,
+        td {
             padding: 9px 12px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
@@ -216,12 +233,157 @@
             letter-spacing: 0.04em;
         }
 
-        tr:hover { background: #f8fafc; }
+        tr:hover {
+            background: #f8fafc;
+        }
 
-        .helix { background-color: #ddd6fe !important; }
-        .sheet { background-color: #fde68a !important; }
-        .turn { background-color: #bbf7d0 !important; }
-        .bridge { background-color: #bae6fd !important; }
+        /* Secondary structure map */
+        .ss-source {
+            margin-bottom: 14px;
+            color: #475569;
+            font-size: 0.9em;
+        }
+
+        .ss-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-bottom: 20px;
+            font-size: 0.88em;
+            color: #334155;
+        }
+
+        .ss-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .ss-swatch {
+            display: inline-block;
+            width: 22px;
+            border-radius: 2px;
+        }
+
+        .ss-chain+.ss-chain {
+            margin-top: 18px;
+        }
+
+        .ss-chain-title {
+            font-size: 0.88em;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .ss-chain-title strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .ss-row+.ss-row {
+            margin-top: 6px;
+        }
+
+        .ss-track {
+            position: relative;
+            height: 28px;
+        }
+
+        .ss-seg {
+            position: absolute;
+            min-width: 1px;
+            cursor: default;
+        }
+
+        .ss-seg:hover {
+            filter: brightness(0.82);
+        }
+
+        .ss-arrow {
+            clip-path: polygon(0 18%, calc(100% - 9px) 18%, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 82%, 0 82%);
+        }
+
+        .ss-strand-body {
+            clip-path: polygon(0 18%, 100% 18%, 100% 82%, 0 82%);
+        }
+
+        .ss-axis {
+            position: relative;
+            height: 22px;
+            margin-top: 3px;
+        }
+
+        .ss-tick {
+            position: absolute;
+            top: 0;
+            width: 1px;
+            height: 4px;
+            background: #cbd5e1;
+        }
+
+        .ss-tick-label {
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .ss-tip {
+            position: fixed;
+            z-index: 1000;
+            display: none;
+            pointer-events: none;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.5;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            white-space: nowrap;
+        }
+
+        .ss-tip-value span {
+            color: #cbd5e1;
+        }
+
+        .ss-tip-type {
+            color: #e2e8f0;
+        }
+
+        .ss-key {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 8px;
+            vertical-align: -1px;
+        }
+
+        .ss-table-wrap {
+            max-height: 440px;
+            overflow: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .ss-table-wrap table {
+            margin-top: 0;
+        }
+
+        .ss-table-wrap th {
+            position: sticky;
+            top: 0;
+        }
+
+        .ss-table-wrap td {
+            white-space: nowrap;
+        }
 
         .error {
             background: #fef2f2;
@@ -234,11 +396,11 @@
         }
 
         .info-box {
-            background: #f0fdfa;
-            color: #134e4a;
+            background: #0b5ed7;
+            color: #ffffff;
             padding: 12px 16px;
             border-radius: 6px;
-            border: 1px solid #99f6e4;
+            border: 1px solid #0b5ed7;
             margin: 16px auto 0;
             max-width: 800px;
             font-size: 0.9em;
@@ -254,7 +416,9 @@
             font-size: 0.9em;
         }
 
-        .full-width { grid-column: 1 / -1; }
+        .full-width {
+            grid-column: 1 / -1;
+        }
 
         footer {
             background: #1e293b;
@@ -264,7 +428,7 @@
             font-size: 0.88em;
         }
 
-        footer p + p {
+        footer p+p {
             margin-top: 4px;
         }
 
@@ -272,19 +436,29 @@
             .result-grid {
                 grid-template-columns: 1fr;
             }
-            header { padding: 28px 20px; }
-            .input-section { padding: 24px 20px; }
-            .results { padding: 24px 20px; }
+
+            header {
+                padding: 28px 20px;
+            }
+
+            .input-section {
+                padding: 24px 20px;
+            }
+
+            .results {
+                padding: 24px 20px;
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
             <h1>Protein Structure & Sequence Analyser (Advanced)</h1>
-            <p>Protein secondary structure assignment with RCSB GraphQL API</p>
+            <p>Protein secondary structure assignment</p>
         </header>
-        
+
         <div class="input-section">
             <div class="input-group">
                 <select id="dbType">
@@ -296,19 +470,21 @@
                 <button id="analyzeBtn">Analyze</button>
             </div>
             <div class="info-box">
-                <strong>Examples:</strong> RCSB: 1MH1, 2LZM, 1UBQ | UniProt: P69905, P01112 | DisProt: DP00001
+                <strong>Examples:</strong> RCSB: 1MH1, 2LZM, 1UBQ | UniProt: P69905, P01112 | DisProt: DP00003
             </div>
         </div>
-        
+
         <div class="loading" id="loading">
             <div class="spinner"></div>
             <p>Analyzing protein structure...</p>
         </div>
-        
+
+        <div id="errorBox" style="display: none; padding: 0 40px;"></div>
+
         <div class="results" id="results">
             <h2 style="color: #1e293b; margin-bottom: 20px; font-weight: 700;">Analysis Results</h2>
             <div id="proteinInfo"></div>
-            
+
             <div class="result-grid">
                 <div class="card viewer-container" id="viewerCard" style="display: none;">
                     <h3>3D Structure</h3>
@@ -323,41 +499,38 @@
                         <button onclick="resetView()">Reset View</button>
                     </div>
                 </div>
-                
+
                 <div class="card">
                     <h3>Amino Acid Composition</h3>
                     <canvas id="pieChart"></canvas>
                 </div>
-                
+
                 <div class="card">
                     <h3>Protein Analysis</h3>
                     <div id="proteinStats"></div>
                 </div>
-                
+
                 <div class="card full-width">
                     <h3>Amino Acid Count</h3>
                     <div id="aminoAcidCount"></div>
                 </div>
-                
+
                 <div class="card full-width" id="secStructCard" style="display: none;">
                     <h3>Secondary Structure</h3>
-                    <div id="secStructLegend" style="margin-bottom: 20px; padding: 12px 16px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.9em;">
-                        <strong>Legend:</strong> 
-                        <span style="background: #ddd6fe; padding: 2px 8px; margin: 4px; border-radius: 3px; font-size: 0.9em;">H = α-Helix</span>
-                        <span style="background: #fde68a; padding: 2px 8px; margin: 4px; border-radius: 3px; font-size: 0.9em;">E = β-Sheet</span>
-                        <span style="background: #bbf7d0; padding: 2px 8px; margin: 4px; border-radius: 3px; font-size: 0.9em;">T = Turn</span>
-                        <span style="background: #bae6fd; padding: 2px 8px; margin: 4px; border-radius: 3px; font-size: 0.9em;">B = Bridge</span>
-                        <span style="background: #f1f5f9; padding: 2px 8px; margin: 4px; border-radius: 3px; font-size: 0.9em;">C = Coil</span>
-                    </div>
+                    <div id="secStructSource" class="ss-source"></div>
+                    <div id="secStructLegend" class="ss-legend"></div>
+                    <div id="secStructMap" role="img"
+                        aria-label="Secondary structure along the sequence, one track per chain"></div>
                     <div id="secStructTable"></div>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <footer>
         <p>Protein Structure and Sequence Analyser | Developed by Nitin Kumar Singh</p>
-        <p style="margin-top: 10px; font-size: 0.9em;">Secondary Structure: PDB Records + Phi/Psi Analysis | API: RCSB PDB</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">Secondary Structure: DSSP (WebAssembly, in-browser) | Data: RCSB
+            PDB, PDBe, UniProt</p>
     </footer>
 
     <script>
@@ -365,7 +538,7 @@
         var POLAR = ['SER', 'THR', 'ASN', 'GLN', 'CYS'];
         var POSITIVE = ['LYS', 'ARG', 'HIS'];
         var NEGATIVE = ['GLU', 'ASP'];
-        
+
         var AA_NAMES = {
             'ALA': 'Alanine', 'ARG': 'Arginine', 'ASN': 'Asparagine', 'ASP': 'Aspartic acid',
             'CYS': 'Cysteine', 'GLN': 'Glutamine', 'GLU': 'Glutamic acid', 'GLY': 'Glycine',
@@ -373,7 +546,7 @@
             'MET': 'Methionine', 'PHE': 'Phenylalanine', 'PRO': 'Proline', 'SER': 'Serine',
             'THR': 'Threonine', 'TRP': 'Tryptophan', 'TYR': 'Tyrosine', 'VAL': 'Valine'
         };
-        
+
         var currentData = null;
         var viewer = null;
         var pieChart = null;
@@ -381,23 +554,24 @@
         var pdbDataGlobal = null;
 
         document.getElementById('analyzeBtn').addEventListener('click', analyzeProtein);
-        document.getElementById('proteinId').addEventListener('keypress', function(e) {
+        document.getElementById('proteinId').addEventListener('keypress', function (e) {
             if (e.key === 'Enter' || e.keyCode === 13) analyzeProtein();
         });
 
         function analyzeProtein() {
             var dbType = document.getElementById('dbType').value;
             var proteinId = document.getElementById('proteinId').value.trim().toUpperCase();
-            
+
             if (!proteinId) {
                 alert('Please enter a protein ID');
                 return;
             }
-            
+
             document.getElementById('loading').style.display = 'block';
             document.getElementById('results').style.display = 'none';
+            document.getElementById('errorBox').style.display = 'none';
             document.getElementById('analyzeBtn').disabled = true;
-            
+
             if (dbType === 'rcsb') {
                 analyzeRCSB(proteinId);
             } else if (dbType === 'uniprot') {
@@ -406,139 +580,306 @@
                 analyzeDisProt(proteinId);
             }
         }
-        
-        function analyzeRCSB(pdbId) {
-            // Fetch from RCSB GraphQL API for secondary structure data
-            var graphqlQuery = {
-                query: `{
-                    polymer_entity_instances(instance_id: "${pdbId}.A") {
-                        rcsb_polymer_instance_annotation {
-                            annotation_id
-                            name
-                            annotation_lineage {
-                                depth
-                                name
-                            }
-                        }
-                    }
-                }`
-            };
-            
-            // Also fetch the PDB file for 3D visualization
-            var pdbUrl = 'https://files.rcsb.org/download/' + pdbId + '.pdb';
-            
-            Promise.all([
-                fetch(pdbUrl).then(r => r.text()),
-                fetch('https://data.rcsb.org/graphql', {
-                    method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify(graphqlQuery)
-                }).then(r => r.json())
-            ])
-            .then(function([pdbData, graphqlData]) {
-                pdbDataGlobal = pdbData;
-                var data = parsePDB(pdbData, pdbId);
-                currentData = data;
-                displayResults(data, true, pdbData);
-            })
-            .catch(function(error) {
-                // If GraphQL fails, just parse from PDB file
-                fetch(pdbUrl)
-                    .then(r => r.text())
-                    .then(function(pdbData) {
-                        pdbDataGlobal = pdbData;
-                        var data = parsePDB(pdbData, pdbId);
-                        currentData = data;
-                        displayResults(data, true, pdbData);
-                    })
-                    .catch(function(err) {
-                        showError(err.message);
-                    })
-                    .finally(function() {
-                        document.getElementById('loading').style.display = 'none';
-                        document.getElementById('analyzeBtn').disabled = false;
-                    });
-            })
-            .finally(function() {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('analyzeBtn').disabled = false;
+
+        // ---- Secondary structure sources -------------------------------------
+        // 1. DSSP (mkdssp 3.1.4 compiled to WebAssembly, runs in the browser)
+        // 2. PDBe REST API (helices and strands only)
+        // 3. HELIX/SHEET records in the PDB file
+        // 4. Backbone phi/psi estimate
+        var DSSP_BASE = 'https://cdn.jsdelivr.net/npm/dssp-wasm@0.0.1/';
+        var dsspFactoryPromise = null;
+
+        function residueKey(chainId, resNum, icode) {
+            return chainId + '_' + resNum + (icode || '');
+        }
+
+        function loadDssp() {
+            if (!dsspFactoryPromise) {
+                dsspFactoryPromise = import(DSSP_BASE + 'mkdssp.js').then(function (m) { return m.default; });
+                dsspFactoryPromise.catch(function () { dsspFactoryPromise = null; });
+            }
+            return dsspFactoryPromise;
+        }
+
+        // Builds the text handed to mkdssp: first model only, protein atoms only.
+        // Ligand HETATM records (heme, for one) crash this mkdssp build, so they are dropped;
+        // modified residues listed in MODRES (MSE and the like) are part of the chain and are kept.
+        function dsspInput(pdbText, keepModifiedResidues) {
+            var lines = pdbText.split('\n');
+            var modified = {};
+            var out = [];
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                if (line.indexOf('ENDMDL') === 0) break;
+                if (line.indexOf('MODRES') === 0) {
+                    modified[line.substring(12, 15) + line.charAt(16) + line.substring(18, 23)] = true;
+                } else if (line.indexOf('ATOM') === 0 || line.indexOf('TER') === 0) {
+                    out.push(line);
+                } else if (keepModifiedResidues && line.indexOf('HETATM') === 0 &&
+                    modified[line.substring(17, 20) + line.charAt(21) + line.substring(22, 27)]) {
+                    out.push(line);
+                }
+            }
+            return out.join('\n') + '\nEND\n';
+        }
+
+        function runDsspOnce(createDssp, input) {
+            var out = [];
+            return createDssp({
+                locateFile: function (file) { return DSSP_BASE + file; },
+                print: function (msg) { out.push(msg); },
+                printErr: function (msg) { console.warn('mkdssp:', msg); }
+            }).then(function (instance) {
+                instance.FS.writeFile('/in.pdb', input);
+                var code = instance.callMain(['/in.pdb']);
+                if (code !== 0) throw new Error('mkdssp exited with code ' + code);
+                return parseDssp(out.join('\n'));
             });
         }
-        
-        function analyzeUniProt(uniprotId) {
-            var url = 'https://rest.uniprot.org/uniprotkb/' + uniprotId + '.fasta';
-            
-            fetch(url)
-                .then(function(response) {
-                    if (!response.ok) throw new Error('UniProt ID not found');
-                    return response.text();
-                })
-                .then(function(fasta) {
-                    var seq = parseFasta(fasta);
-                    var data = analyzeSequence(seq, uniprotId, 'UniProt');
-                    currentData = data;
-                    displayResults(data, false, null);
-                })
-                .catch(function(error) {
-                    showError(error.message);
-                })
-                .finally(function() {
-                    document.getElementById('loading').style.display = 'none';
-                    document.getElementById('analyzeBtn').disabled = false;
+
+        // Runs mkdssp on the PDB text, resolves to {residueKey: DSSP code}
+        function runDssp(pdbText) {
+            return loadDssp().then(function (createDssp) {
+                var withModified = dsspInput(pdbText, true);
+                return runDsspOnce(createDssp, withModified).catch(function (err) {
+                    var atomsOnly = dsspInput(pdbText, false);
+                    if (atomsOnly === withModified) throw err;
+                    console.warn('mkdssp failed with modified residues included, retrying without them:', err);
+                    return runDsspOnce(createDssp, atomsOnly);
                 });
+            });
         }
-        
-        function analyzeDisProt(disprotId) {
-            var url = 'https://www.disprot.org/api/search?id=' + disprotId;
-            
-            fetch(url)
-                .then(function(response) {
-                    if (!response.ok) throw new Error('DisProt ID not found');
+
+        function parseDssp(text) {
+            var lines = text.split('\n');
+            var map = {};
+            var started = false;
+            var count = 0;
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                if (!started) {
+                    if (line.indexOf('  #  RESIDUE') === 0) started = true;
+                    continue;
+                }
+                // '!' marks a chain break, not a residue
+                if (line.length < 17 || line.charAt(13) === '!') continue;
+                var resNum = parseInt(line.substring(5, 10).trim(), 10);
+                var icode = line.charAt(10).trim();
+                var chainId = line.charAt(11);
+                var ss = line.charAt(16);
+                map[residueKey(chainId, resNum, icode)] = (ss === ' ') ? 'C' : ss;
+                count++;
+            }
+            if (count === 0) throw new Error('DSSP returned no residues');
+            return map;
+        }
+
+        function applySSMap(residues, map) {
+            var matched = 0;
+            for (var i = 0; i < residues.length; i++) {
+                var r = residues[i];
+                var ss = map[residueKey(r.chainId, r.resNum, r.icode)];
+                if (ss) matched++;
+                r.secStruct = ss || 'C';
+            }
+            if (matched === 0) throw new Error('DSSP output did not match any residue');
+        }
+
+        // ranges: [{chain, start, end, code, onlyIfCoil}], applied in order
+        function applySSRanges(residues, ranges) {
+            for (var i = 0; i < residues.length; i++) {
+                var r = residues[i];
+                r.secStruct = 'C';
+                for (var k = 0; k < ranges.length; k++) {
+                    var g = ranges[k];
+                    if (g.chain !== r.chainId || r.resNum < g.start || r.resNum > g.end) continue;
+                    if (g.onlyIfCoil && r.secStruct !== 'C') continue;
+                    r.secStruct = g.code;
+                }
+            }
+        }
+
+        function fetchPDBeRanges(pdbId) {
+            var id = pdbId.toLowerCase();
+            return fetch('https://www.ebi.ac.uk/pdbe/api/pdb/entry/secondary_structure/' + encodeURIComponent(id))
+                .then(function (response) {
+                    if (!response.ok) throw new Error('PDBe has no secondary structure for ' + pdbId);
                     return response.json();
                 })
-                .then(function(data) {
-                    if (!data || data.length === 0 || !data[0].sequence) {
-                        throw new Error('No sequence data found for DisProt ID');
+                .then(function (json) {
+                    var entry = json[id];
+                    if (!entry || !entry.molecules) throw new Error('Unexpected PDBe response');
+                    var ranges = [];
+                    function add(list, chainId, code) {
+                        (list || []).forEach(function (seg) {
+                            ranges.push({
+                                chain: chainId,
+                                start: seg.start.author_residue_number,
+                                end: seg.end.author_residue_number,
+                                code: code
+                            });
+                        });
                     }
-                    var seq = data[0].sequence;
-                    var analysisData = analyzeSequence(seq, disprotId, 'DisProt');
-                    currentData = analysisData;
-                    displayResults(analysisData, false, null);
+                    entry.molecules.forEach(function (mol) {
+                        (mol.chains || []).forEach(function (chain) {
+                            var ss = chain.secondary_structure || {};
+                            add(ss.helices, chain.chain_id, 'H');
+                            add(ss.strands, chain.chain_id, 'E');
+                        });
+                    });
+                    if (ranges.length === 0) throw new Error('PDBe returned no helices or strands');
+                    return ranges;
+                });
+        }
+
+        // Fills residues[i].secStruct and resolves to a description of the source used
+        function assignSecondaryStructure(parsed, pdbData, pdbId) {
+            var residues = parsed.residues;
+            return runDssp(pdbData)
+                .then(function (map) {
+                    applySSMap(residues, map);
+                    return 'DSSP 3.1.4, computed in your browser';
                 })
-                .catch(function(error) {
-                    showError('DisProt API Error: ' + error.message);
+                .catch(function (err) {
+                    console.warn('In-browser DSSP failed, trying the PDBe API:', err);
+                    return fetchPDBeRanges(pdbId).then(function (ranges) {
+                        applySSRanges(residues, ranges);
+                        return 'PDBe API (helices and strands only; in-browser DSSP was unavailable)';
+                    });
                 })
-                .finally(function() {
+                .catch(function (err) {
+                    console.warn('PDBe API failed, using the PDB file itself:', err);
+                    if (parsed.ranges.length > 0) {
+                        applySSRanges(residues, parsed.ranges);
+                        return 'HELIX/SHEET records in the PDB file (DSSP and PDBe were unavailable)';
+                    }
+                    var ss = calculateSecondaryStructurePhiPsi(residues);
+                    for (var i = 0; i < residues.length; i++) residues[i].secStruct = ss[i];
+                    return 'Approximate estimate from backbone phi/psi angles (DSSP and PDBe were unavailable)';
+                });
+        }
+
+        function analyzeRCSB(pdbId) {
+            var pdbUrl = 'https://files.rcsb.org/download/' + encodeURIComponent(pdbId) + '.pdb';
+
+            fetch(pdbUrl)
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Could not download ' + pdbId + ' in PDB format. The ID may be wrong, or the entry is only distributed as mmCIF.');
+                    }
+                    return response.text();
+                })
+                .then(function (pdbData) {
+                    var parsed = parsePDB(pdbData);
+                    if (parsed.residues.length === 0) {
+                        throw new Error('No protein residues found in ' + pdbId);
+                    }
+                    return assignSecondaryStructure(parsed, pdbData, pdbId).then(function (source) {
+                        pdbDataGlobal = pdbData;
+                        var data = analyzeStructure(parsed.residues, pdbId);
+                        data.header = parsed.header;
+                        data.title = parsed.title;
+                        data.ssSource = source;
+                        currentData = data;
+                        displayResults(data, pdbData);
+                    });
+                })
+                .catch(function (error) {
+                    showError(error.message);
+                })
+                .finally(function () {
                     document.getElementById('loading').style.display = 'none';
                     document.getElementById('analyzeBtn').disabled = false;
                 });
         }
-        
-        function parseFasta(fasta) {
-            var lines = fasta.split('\n');
-            var seq = '';
-            for (var i = 1; i < lines.length; i++) {
-                seq += lines[i].trim();
-            }
-            return seq;
+
+        function analyzeUniProt(uniprotId) {
+            var url = 'https://rest.uniprot.org/uniprotkb/' + encodeURIComponent(uniprotId) +
+                '.json?fields=sequence,ft_helix,ft_strand,ft_turn';
+            var featureCodes = { 'Helix': 'H', 'Beta strand': 'E', 'Turn': 'T' };
+
+            fetch(url)
+                .then(function (response) {
+                    if (!response.ok) throw new Error('UniProt ID not found');
+                    return response.json();
+                })
+                .then(function (entry) {
+                    if (!entry.sequence || !entry.sequence.value) {
+                        throw new Error('No sequence found for UniProt ID ' + uniprotId);
+                    }
+                    var data = analyzeSequence(entry.sequence.value, uniprotId, 'UniProt');
+
+                    // Helix / strand / turn annotations exist only where a PDB structure covers the sequence
+                    var byPosition = {};
+                    var found = false;
+                    (entry.features || []).forEach(function (f) {
+                        var code = featureCodes[f.type];
+                        if (!code || !f.location) return;
+                        found = true;
+                        for (var p = f.location.start.value; p <= f.location.end.value; p++) byPosition[p] = code;
+                    });
+                    if (found) {
+                        for (var i = 0; i < data.residues.length; i++) {
+                            data.residues[i].secStruct = byPosition[data.residues[i].resNum] || 'C';
+                        }
+                        countStructures(data.residues, data);
+                        data.ssSource = 'UniProt annotations taken from experimental PDB structures; regions with no structure are shown as coil';
+                    }
+
+                    currentData = data;
+                    displayResults(data, null);
+                })
+                .catch(function (error) {
+                    showError(error.message);
+                })
+                .finally(function () {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('analyzeBtn').disabled = false;
+                });
         }
-        
+
+        // DisProt entries are analysed by sequence only (no secondary structure)
+        function analyzeDisProt(disprotId) {
+            var url = 'https://disprot.org/api/' + encodeURIComponent(disprotId);
+
+            fetch(url)
+                .then(function (response) {
+                    if (!response.ok) throw new Error('DisProt ID ' + disprotId + ' not found');
+                    return response.json();
+                })
+                .then(function (entry) {
+                    if (!entry || !entry.sequence) {
+                        throw new Error('No sequence data found for DisProt ID ' + disprotId);
+                    }
+                    var analysisData = analyzeSequence(entry.sequence, disprotId, 'DisProt');
+                    currentData = analysisData;
+                    displayResults(analysisData, null);
+                })
+                .catch(function (error) {
+                    showError(error.message);
+                })
+                .finally(function () {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('analyzeBtn').disabled = false;
+                });
+        }
+
         // Vector math helpers
-        function vecSub(a, b) { return {x: a.x-b.x, y: a.y-b.y, z: a.z-b.z}; }
+        function vecSub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
         function vecCross(a, b) {
-            return {x: a.y*b.z - a.z*b.y, y: a.z*b.x - a.x*b.z, z: a.x*b.y - a.y*b.x};
+            return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
         }
-        function vecDot(a, b) { return a.x*b.x + a.y*b.y + a.z*b.z; }
-        function vecLen(a) { return Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z); }
-        function vecScale(a, s) { return {x: a.x*s, y: a.y*s, z: a.z*s}; }
-        
+        function vecDot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+        function vecLen(a) { return Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z); }
+        function vecScale(a, s) { return { x: a.x * s, y: a.y * s, z: a.z * s }; }
+
         function distance3D(p1, p2) {
             var dx = p1.x - p2.x;
             var dy = p1.y - p2.y;
             var dz = p1.z - p2.z;
             return Math.sqrt(dx * dx + dy * dy + dz * dz);
         }
-        
+
         // Calculate dihedral angle (in degrees) for 4 points
         function calculateDihedral(p1, p2, p3, p4) {
             var b1 = vecSub(p2, p1);
@@ -554,26 +895,26 @@
             var y = vecDot(m, n2);
             return -Math.atan2(y, x) * 180.0 / Math.PI;
         }
-        
+
         // Secondary structure from backbone phi/psi dihedral angles (Ramachandran classification)
         function calculateSecondaryStructurePhiPsi(residues) {
             var n = residues.length;
             var secStruct = new Array(n);
             for (var i = 0; i < n; i++) secStruct[i] = 'C';
-            
+
             // Calculate phi/psi and classify per residue
             for (var i = 0; i < n; i++) {
                 var phi = null, psi = null;
-                
+
                 // phi = dihedral(C[i-1], N[i], CA[i], C[i])
-                if (i > 0 && residues[i-1].atomC && residues[i].atomN && residues[i].atomCA && residues[i].atomC) {
-                    phi = calculateDihedral(residues[i-1].atomC, residues[i].atomN, residues[i].atomCA, residues[i].atomC);
+                if (i > 0 && residues[i - 1].atomC && residues[i].atomN && residues[i].atomCA && residues[i].atomC) {
+                    phi = calculateDihedral(residues[i - 1].atomC, residues[i].atomN, residues[i].atomCA, residues[i].atomC);
                 }
                 // psi = dihedral(N[i], CA[i], C[i], N[i+1])
-                if (i < n-1 && residues[i].atomN && residues[i].atomCA && residues[i].atomC && residues[i+1].atomN) {
-                    psi = calculateDihedral(residues[i].atomN, residues[i].atomCA, residues[i].atomC, residues[i+1].atomN);
+                if (i < n - 1 && residues[i].atomN && residues[i].atomCA && residues[i].atomC && residues[i + 1].atomN) {
+                    psi = calculateDihedral(residues[i].atomN, residues[i].atomCA, residues[i].atomC, residues[i + 1].atomN);
                 }
-                
+
                 if (phi !== null && psi !== null) {
                     // Alpha-helix region: phi ~ -60, psi ~ -47
                     if (phi >= -120 && phi <= -30 && psi >= -80 && psi <= 0) {
@@ -585,7 +926,7 @@
                     }
                 }
             }
-            
+
             // Enforce minimum lengths: helices >= 4 residues, sheets >= 2 residues
             var i = 0;
             while (i < n) {
@@ -605,7 +946,7 @@
                     i++;
                 }
             }
-            
+
             // Detect turns: short coil regions (1-3 residues) between α/β elements
             // and positions with Cα(i)-Cα(i+3) distance < 7 Å
             for (i = 0; i < n - 3; i++) {
@@ -613,23 +954,23 @@
                     var d = distance3D(residues[i], residues[i + 3]);
                     if (d < 7.0 && d > 3.0) {
                         // Mark the middle residues as turn if they are coil
-                        if (secStruct[i+1] === 'C') secStruct[i+1] = 'T';
-                        if (secStruct[i+2] === 'C') secStruct[i+2] = 'T';
+                        if (secStruct[i + 1] === 'C') secStruct[i + 1] = 'T';
+                        if (secStruct[i + 2] === 'C') secStruct[i + 2] = 'T';
                     }
                 }
             }
-            
+
             return secStruct;
         }
-        
-        function parsePDB(pdbData, pdbId) {
+
+        function parsePDB(pdbData) {
             var lines = pdbData.split('\n');
             var header = '';
             var title = '';
-            var helices = [];
-            var sheets = [];
-            var turns = [];
-            
+            var helixRanges = [];
+            var sheetRanges = [];
+            var turnRanges = [];
+
             // Parse HEADER and TITLE
             for (var i = 0; i < lines.length; i++) {
                 var line = lines[i];
@@ -640,55 +981,67 @@
                     title += ' ' + line.substring(10, 80).trim();
                 }
             }
-            
-            // Parse HELIX, SHEET, TURN records
+
+            // Parse HELIX, SHEET, TURN records (kept as a fallback when DSSP cannot run)
             for (var i = 0; i < lines.length; i++) {
                 var line = lines[i];
                 if (line.indexOf('HELIX') === 0) {
-                    var start = parseInt(line.substring(21, 25).trim());
-                    var end = parseInt(line.substring(33, 37).trim());
-                    helices.push({start: start, end: end});
+                    // helix class: 1 = alpha, 3 = pi, 5 = 3-10
+                    var helixClass = parseInt(line.substring(38, 40).trim(), 10);
+                    helixRanges.push({
+                        chain: line.substring(19, 20),
+                        start: parseInt(line.substring(21, 25).trim(), 10),
+                        end: parseInt(line.substring(33, 37).trim(), 10),
+                        code: helixClass === 5 ? 'G' : (helixClass === 3 ? 'I' : 'H')
+                    });
                 }
                 if (line.indexOf('SHEET') === 0) {
-                    var start = parseInt(line.substring(22, 26).trim());
-                    var end = parseInt(line.substring(33, 37).trim());
-                    sheets.push({start: start, end: end});
+                    sheetRanges.push({
+                        chain: line.substring(21, 22),
+                        start: parseInt(line.substring(22, 26).trim(), 10),
+                        end: parseInt(line.substring(33, 37).trim(), 10),
+                        code: 'E'
+                    });
                 }
                 if (line.indexOf('TURN') === 0) {
-                    var start = parseInt(line.substring(20, 24).trim());
-                    var end = parseInt(line.substring(31, 35).trim());
-                    turns.push({start: start, end: end});
+                    turnRanges.push({
+                        chain: line.substring(19, 20),
+                        start: parseInt(line.substring(20, 24).trim(), 10),
+                        end: parseInt(line.substring(31, 35).trim(), 10),
+                        code: 'T',
+                        onlyIfCoil: true
+                    });
                 }
             }
-            
+
             // Parse backbone atoms: N, CA, C per residue (first model only)
             var backboneAtoms = {};
             var residueOrder = [];
             var seenCA = {};
-            var inFirstModel = true;
-            
+
             for (var i = 0; i < lines.length; i++) {
                 var line = lines[i];
                 // Only parse first model for NMR structures
                 if (line.indexOf('MODEL') === 0 && residueOrder.length > 0) break;
                 if (line.indexOf('ENDMDL') === 0 && residueOrder.length > 0) break;
-                
+
                 if (line.indexOf('ATOM') === 0) {
                     var atomName = line.substring(12, 16).trim();
                     if (atomName === 'N' || atomName === 'CA' || atomName === 'C') {
                         var resName = line.substring(17, 20).trim();
                         var chainId = line.substring(21, 22);
-                        var resNum = parseInt(line.substring(22, 26).trim());
+                        var resNum = parseInt(line.substring(22, 26).trim(), 10);
+                        var icode = line.substring(26, 27).trim();
                         var x = parseFloat(line.substring(30, 38).trim());
                         var y = parseFloat(line.substring(38, 46).trim());
                         var z = parseFloat(line.substring(46, 54).trim());
-                        
-                        var key = chainId + '_' + resNum;
+
+                        var key = residueKey(chainId, resNum, icode);
                         if (!backboneAtoms[key]) {
-                            backboneAtoms[key] = {resName: resName, resNum: resNum, chainId: chainId};
+                            backboneAtoms[key] = { resName: resName, resNum: resNum, chainId: chainId, icode: icode };
                         }
                         if (!backboneAtoms[key][atomName]) {
-                            backboneAtoms[key][atomName] = {x: x, y: y, z: z};
+                            backboneAtoms[key][atomName] = { x: x, y: y, z: z };
                         }
                         if (atomName === 'CA' && !seenCA[key]) {
                             seenCA[key] = true;
@@ -697,7 +1050,7 @@
                     }
                 }
             }
-            
+
             // Build residues array with backbone atom coordinates
             var residues = [];
             for (var i = 0; i < residueOrder.length; i++) {
@@ -706,7 +1059,9 @@
                 if (atoms.CA) {
                     residues.push({
                         seqIndex: i,
+                        chainId: atoms.chainId,
                         resNum: atoms.resNum,
+                        icode: atoms.icode,
                         resName: atoms.resName,
                         x: atoms.CA.x, y: atoms.CA.y, z: atoms.CA.z,
                         atomN: atoms.N || null,
@@ -715,54 +1070,16 @@
                     });
                 }
             }
-            
-            // Assign secondary structure: PDB records first, phi/psi fallback
-            var secStruct;
-            if (helices.length > 0 || sheets.length > 0) {
-                secStruct = assignSecStructFromRecords(residues, helices, sheets, turns);
-            } else {
-                secStruct = calculateSecondaryStructurePhiPsi(residues);
-            }
-            
-            for (var i = 0; i < residues.length; i++) {
-                residues[i].secStruct = secStruct[i];
-            }
-            
-            var analysis = analyzeStructure(residues, pdbId);
-            analysis.header = header;
-            analysis.title = title.trim();
-            
-            return analysis;
+
+            return {
+                header: header,
+                title: title.trim(),
+                residues: residues,
+                // helices first, strands override, turns only fill coil
+                ranges: helixRanges.concat(sheetRanges, turnRanges)
+            };
         }
-        
-        function assignSecStructFromRecords(residues, helices, sheets, turns) {
-            var n = residues.length;
-            var secStruct = new Array(n).fill('C');
-            
-            for (var i = 0; i < n; i++) {
-                for (var h = 0; h < helices.length; h++) {
-                    if (residues[i].resNum >= helices[h].start && 
-                        residues[i].resNum <= helices[h].end) {
-                        secStruct[i] = 'H';
-                    }
-                }
-                for (var s = 0; s < sheets.length; s++) {
-                    if (residues[i].resNum >= sheets[s].start && 
-                        residues[i].resNum <= sheets[s].end) {
-                        secStruct[i] = 'E';
-                    }
-                }
-                for (var t = 0; t < turns.length; t++) {
-                    if (residues[i].resNum >= turns[t].start && 
-                        residues[i].resNum <= turns[t].end) {
-                        if (secStruct[i] === 'C') secStruct[i] = 'T';
-                    }
-                }
-            }
-            
-            return secStruct;
-        }
-        
+
         function analyzeStructure(residues, id) {
             var data = {
                 proteinId: id,
@@ -773,17 +1090,13 @@
                 polar: 0,
                 nonpolar: 0,
                 positive: 0,
-                negative: 0,
-                helices: [],
-                sheets: [],
-                turns: [],
-                bridges: []
+                negative: 0
             };
-            
+
             for (var i = 0; i < residues.length; i++) {
                 var aa = residues[i].resName;
                 data.aminoAcidCount[aa] = (data.aminoAcidCount[aa] || 0) + 1;
-                
+
                 if (POSITIVE.indexOf(aa) !== -1) {
                     data.charged++;
                     data.positive++;
@@ -796,103 +1109,80 @@
                     data.nonpolar++;
                 }
             }
-            
+
             // Analyze secondary structures
             countStructures(residues, data);
-            
+
             data.netCharge = data.positive - data.negative;
             return data;
         }
-        
+
+        // Residue number as written in the PDB file, insertion code included (1, 1A, 1B ...)
+        function residueLabel(residue) {
+            return residue.resNum + (residue.icode || '');
+        }
+
+        // Splits the per-residue codes into segments. A segment never crosses a chain boundary.
+        // data.segmentList gets every segment in sequence order, data.helices the H / G / I ones,
+        // data.sheets the E strands, data.ssCounts the residue totals.
         function countStructures(residues, data) {
             var n = residues.length;
             var i = 0;
-            
-            // Count helices
+            data.helices = [];
+            data.sheets = [];
+            data.ssCounts = { H: 0, G: 0, I: 0, E: 0, B: 0, T: 0, S: 0, C: 0 };
+            data.segmentList = [];
+
             while (i < n) {
-                if (residues[i].secStruct === 'H') {
-                    var start = i;
-                    var length = 0;
-                    var charged = 0, positive = 0, negative = 0;
-                    
-                    while (i < n && residues[i].secStruct === 'H') {
-                        length++;
-                        var aa = residues[i].resName;
-                        if (POSITIVE.indexOf(aa) !== -1) { charged++; positive++; }
-                        else if (NEGATIVE.indexOf(aa) !== -1) { charged++; negative++; }
-                        i++;
-                    }
-                    
-                    if (length >= 4) {
-                        data.helices.push({
-                            length: length,
-                            start: residues[start].resNum,
-                            end: residues[i - 1].resNum,
-                            charged: charged,
-                            positive: positive,
-                            negative: negative,
-                            chargedPercent: (charged * 100 / length).toFixed(1)
-                        });
-                    }
-                } else {
+                var start = i;
+                var code = residues[i].secStruct;
+                var chainId = residues[i].chainId;
+                var charged = 0, positive = 0, negative = 0;
+
+                while (i < n && residues[i].secStruct === code && residues[i].chainId === chainId) {
+                    var aa = residues[i].resName;
+                    if (POSITIVE.indexOf(aa) !== -1) { charged++; positive++; }
+                    else if (NEGATIVE.indexOf(aa) !== -1) { charged++; negative++; }
                     i++;
                 }
+
+                var length = i - start;
+                data.ssCounts[code] = (data.ssCounts[code] || 0) + length;
+
+                var segment = {
+                    type: code,
+                    chain: chainId,
+                    i0: start,
+                    i1: i - 1,
+                    length: length,
+                    start: residueLabel(residues[start]),
+                    end: residueLabel(residues[i - 1]),
+                    charged: charged,
+                    positive: positive,
+                    negative: negative,
+                    chargedPercent: (charged * 100 / length).toFixed(1)
+                };
+                data.segmentList.push(segment);
+                if (code === 'H' || code === 'G' || code === 'I') data.helices.push(segment);
+                else if (code === 'E') data.sheets.push(segment);
             }
-            
-            // Count sheets
-            i = 0;
-            while (i < n) {
-                if (residues[i].secStruct === 'E') {
-                    var start = i;
-                    var length = 0;
-                    var charged = 0, positive = 0, negative = 0;
-                    
-                    while (i < n && residues[i].secStruct === 'E') {
-                        length++;
-                        var aa = residues[i].resName;
-                        if (POSITIVE.indexOf(aa) !== -1) { charged++; positive++; }
-                        else if (NEGATIVE.indexOf(aa) !== -1) { charged++; negative++; }
-                        i++;
-                    }
-                    
-                    if (length >= 3) {
-                        data.sheets.push({
-                            length: length,
-                            start: residues[start].resNum,
-                            end: residues[i - 1].resNum,
-                            charged: charged,
-                            positive: positive,
-                            negative: negative,
-                            chargedPercent: (charged * 100 / length).toFixed(1)
-                        });
-                    }
-                } else {
-                    i++;
-                }
-            }
-            
-            // Count coil and other
-            data.totalHelixRes = residues.filter(r => r.secStruct === 'H').length;
-            data.totalSheetRes = residues.filter(r => r.secStruct === 'E').length;
-            data.totalTurnRes = residues.filter(r => r.secStruct === 'T').length;
-            data.totalCoilRes = residues.filter(r => r.secStruct === 'C').length;
         }
-        
+
         function analyzeSequence(seq, id, source) {
             var map = {
-                'A':'ALA','R':'ARG','N':'ASN','D':'ASP','C':'CYS','Q':'GLN','E':'GLU','G':'GLY',
-                'H':'HIS','I':'ILE','L':'LEU','K':'LYS','M':'MET','F':'PHE','P':'PRO','S':'SER',
-                'T':'THR','W':'TRP','Y':'TYR','V':'VAL'
+                'A': 'ALA', 'R': 'ARG', 'N': 'ASN', 'D': 'ASP', 'C': 'CYS', 'Q': 'GLN', 'E': 'GLU', 'G': 'GLY',
+                'H': 'HIS', 'I': 'ILE', 'L': 'LEU', 'K': 'LYS', 'M': 'MET', 'F': 'PHE', 'P': 'PRO', 'S': 'SER',
+                'T': 'THR', 'W': 'TRP', 'Y': 'TYR', 'V': 'VAL'
             };
-            
+
             var residues = [];
             for (var i = 0; i < seq.length; i++) {
                 var aa = map[seq[i]];
                 if (aa) {
-                    residues.push({seqIndex: i, resNum: i+1, resName: aa});
+                    residues.push({ seqIndex: i, resNum: i + 1, resName: aa });
                 }
             }
-            
+
             var data = {
                 proteinId: id,
                 source: source,
@@ -905,11 +1195,11 @@
                 positive: 0,
                 negative: 0
             };
-            
+
             for (var i = 0; i < residues.length; i++) {
                 var aa = residues[i].resName;
                 data.aminoAcidCount[aa] = (data.aminoAcidCount[aa] || 0) + 1;
-                
+
                 if (POSITIVE.indexOf(aa) !== -1) {
                     data.charged++;
                     data.positive++;
@@ -922,40 +1212,39 @@
                     data.nonpolar++;
                 }
             }
-            
+
             data.netCharge = data.positive - data.negative;
             return data;
         }
-        
-        function displayResults(data, isStruct, pdbData) {
+
+        function displayResults(data, pdbData) {
             document.getElementById('results').style.display = 'block';
-            
+
             var info = '<h3>' + data.proteinId;
             if (data.source) info += ' (' + data.source + ')';
             info += '</h3>';
             if (data.header) info += '<p><strong>Type:</strong> ' + data.header + '</p>';
             if (data.title) info += '<p><strong>Title:</strong> ' + data.title + '</p>';
             document.getElementById('proteinInfo').innerHTML = info;
-            
-            document.getElementById('viewerCard').style.display = isStruct ? 'block' : 'none';
-            document.getElementById('secStructCard').style.display = isStruct ? 'block' : 'none';
-            
+
+            var hasSecStruct = !!data.helices;
+            document.getElementById('viewerCard').style.display = pdbData ? 'block' : 'none';
+            document.getElementById('secStructCard').style.display = hasSecStruct ? 'block' : 'none';
+
             makePieChart(data);
-            makeStats(data, isStruct);
+            makeStats(data);
             makeAACount(data);
-            
-            if (isStruct) {
-                makeSecStruct(data);
-                if (pdbData) make3D(pdbData);
-            }
+
+            if (hasSecStruct) makeSecStruct(data);
+            if (pdbData) make3D(pdbData);
         }
-        
+
         function makePieChart(data) {
             var ctx = document.getElementById('pieChart').getContext('2d');
             if (pieChart) pieChart.destroy();
-            
+
             var total = data.nonpolar + data.polar + data.positive + data.negative;
-            
+
             pieChart = new Chart(ctx, {
                 type: 'pie',
                 data: {
@@ -972,7 +1261,7 @@
                         legend: { position: 'bottom' },
                         tooltip: {
                             callbacks: {
-                                label: function(context) {
+                                label: function (context) {
                                     var label = context.label || '';
                                     var value = context.parsed;
                                     var percent = ((value / total) * 100).toFixed(1);
@@ -984,28 +1273,34 @@
                 }
             });
         }
-        
-        function makeStats(data, isStruct) {
+
+        function makeStats(data) {
             var h = '<table><tr><th>Property</th><th>Value</th></tr>';
             h += '<tr><td>Total residues</td><td>' + data.totalResidues + '</td></tr>';
             h += '<tr><td>Charged residues</td><td>' + data.charged + '</td></tr>';
             h += '<tr><td>Polar residues</td><td>' + data.polar + '</td></tr>';
             h += '<tr><td>Non-polar residues</td><td>' + data.nonpolar + '</td></tr>';
             h += '<tr><td>Net charge</td><td>' + data.netCharge + '</td></tr>';
-            
-            if (isStruct && data.helices) {
-                h += '<tr><td>Number of α-helices</td><td>' + data.helices.length + '</td></tr>';
-                h += '<tr><td>Residues in α-helices</td><td>' + data.totalHelixRes + '</td></tr>';
-                h += '<tr><td>Number of β-sheets</td><td>' + data.sheets.length + '</td></tr>';
-                h += '<tr><td>Residues in β-sheets</td><td>' + data.totalSheetRes + '</td></tr>';
-                h += '<tr><td>Residues in turns</td><td>' + data.totalTurnRes + '</td></tr>';
-                h += '<tr><td>Residues in coils</td><td>' + data.totalCoilRes + '</td></tr>';
+
+            if (data.helices) {
+                var c = data.ssCounts;
+                var alphaHelices = data.helices.filter(function (s) { return s.type === 'H'; }).length;
+                h += '<tr><td>Number of α-helices</td><td>' + alphaHelices + '</td></tr>';
+                h += '<tr><td>Residues in α-helices</td><td>' + c.H + '</td></tr>';
+                if (c.G) h += '<tr><td>Residues in 3<sub>10</sub>-helices</td><td>' + c.G + '</td></tr>';
+                if (c.I) h += '<tr><td>Residues in π-helices</td><td>' + c.I + '</td></tr>';
+                h += '<tr><td>Number of β-strands</td><td>' + data.sheets.length + '</td></tr>';
+                h += '<tr><td>Residues in β-strands</td><td>' + c.E + '</td></tr>';
+                if (c.B) h += '<tr><td>Residues in β-bridges</td><td>' + c.B + '</td></tr>';
+                h += '<tr><td>Residues in turns</td><td>' + c.T + '</td></tr>';
+                if (c.S) h += '<tr><td>Residues in bends</td><td>' + c.S + '</td></tr>';
+                h += '<tr><td>Residues in coils</td><td>' + c.C + '</td></tr>';
             }
-            
+
             h += '</table>';
             document.getElementById('proteinStats').innerHTML = h;
         }
-        
+
         function makeAACount(data) {
             var h = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">';
             var keys = Object.keys(data.aminoAcidCount).sort();
@@ -1016,77 +1311,277 @@
             h += '</div>';
             document.getElementById('aminoAcidCount').innerHTML = h;
         }
-        
+
+        // ---- Secondary structure map ------------------------------------------
+        // Solid colours in the VMD tradition (purple helix, yellow strand, cyan turn).
+        // Shape repeats the class, so colour is never the only cue: helices are tall blocks,
+        // strands are arrows, turns and bends are short blocks, coil is a thin line.
+        var SS_TYPES = {
+            H: { name: 'α-Helix', color: '#b5179e', shape: 'helix' },
+            G: { name: '3-10 Helix', color: '#1e5bd8', shape: 'helix' },
+            I: { name: 'π-Helix', color: '#d32f2f', shape: 'helix' },
+            E: { name: 'β-Strand', color: '#e0a100', shape: 'strand' },
+            B: { name: 'β-Bridge', color: '#a8641a', shape: 'bridge' },
+            T: { name: 'Turn', color: '#0fa3b1', shape: 'turn' },
+            S: { name: 'Bend', color: '#4c9f38', shape: 'turn' },
+            C: { name: 'Coil', color: '#8a8f98', shape: 'coil' }
+        };
+        var SS_ORDER = ['H', 'G', 'I', 'E', 'B', 'T', 'S', 'C'];
+        var SS_HEIGHTS = { helix: 28, strand: 22, bridge: 14, turn: 8, coil: 3 };
+        var SS_TRACK_HEIGHT = 28;
+        var SS_MIN_PX_PER_RESIDUE = 5;
+
+        function el(tag, className, text) {
+            var e = document.createElement(tag);
+            if (className) e.className = className;
+            if (text !== undefined) e.textContent = text;
+            return e;
+        }
+
+        // Appends "α-Helix (H)" style text; the 3-10 helix gets a proper subscript
+        function appendTypeName(parent, code, withCode) {
+            var type = SS_TYPES[code] || SS_TYPES.C;
+            var label = el('span');
+            if (code === 'G') {
+                label.appendChild(document.createTextNode('3'));
+                label.appendChild(el('sub', '', '10'));
+                label.appendChild(document.createTextNode('-Helix'));
+            } else {
+                label.appendChild(document.createTextNode(type.name));
+            }
+            if (withCode) label.appendChild(document.createTextNode(' (' + code + ')'));
+            parent.appendChild(label);
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function segmentRange(seg) {
+            var chain = (seg.chain === undefined ? '' : String(seg.chain).trim());
+            return (chain ? chain + ' ' : '') + seg.start + '–' + seg.end;
+        }
+
         function makeSecStruct(data) {
-            var h = '<h4>α-Helices</h4>';
-            
-            if (data.helices.length === 0) {
-                h += '<p style="text-align: center; padding: 20px; color: #999;">No helices detected</p>';
-            } else {
-                h += '<table><tr><th>#</th><th>Length</th><th>Position</th><th>Charged</th><th>+</th><th>-</th><th>% Charged</th></tr>';
-                for (var i = 0; i < data.helices.length; i++) {
-                    var s = data.helices[i];
-                    h += '<tr class="helix"><td>' + (i+1) + '</td><td>' + s.length + '</td><td>' + s.start + '-' + s.end + '</td>';
-                    h += '<td>' + s.charged + '</td><td>' + s.positive + '</td><td>' + s.negative + '</td><td>' + s.chargedPercent + '%</td></tr>';
-                }
-                h += '</table>';
+            var source = document.getElementById('secStructSource');
+            source.textContent = '';
+            if (data.ssSource) {
+                source.appendChild(el('strong', '', 'Assignment: '));
+                source.appendChild(document.createTextNode(data.ssSource));
             }
-            
-            h += '<h4 style="margin-top:20px">β-Sheets</h4>';
-            
-            if (data.sheets.length === 0) {
-                h += '<p style="text-align: center; padding: 20px; color: #999;">No sheets detected</p>';
-            } else {
-                h += '<table><tr><th>#</th><th>Length</th><th>Position</th><th>Charged</th><th>+</th><th>-</th><th>% Charged</th></tr>';
-                for (var i = 0; i < data.sheets.length; i++) {
-                    var s = data.sheets[i];
-                    h += '<tr class="sheet"><td>' + (i+1) + '</td><td>' + s.length + '</td><td>' + s.start + '-' + s.end + '</td>';
-                    h += '<td>' + s.charged + '</td><td>' + s.positive + '</td><td>' + s.negative + '</td><td>' + s.chargedPercent + '%</td></tr>';
-                }
-                h += '</table>';
+            makeSecStructLegend(data);
+            makeSecStructMap(data);
+            makeSegmentTable(data);
+        }
+
+        // Lists only the types this structure actually contains
+        function makeSecStructLegend(data) {
+            var host = document.getElementById('secStructLegend');
+            host.textContent = '';
+            SS_ORDER.forEach(function (code) {
+                if (!data.ssCounts[code]) return;
+                var type = SS_TYPES[code];
+                var item = el('span', 'ss-legend-item');
+                var swatch = el('span', 'ss-swatch');
+                swatch.style.background = type.color;
+                swatch.style.height = Math.max(3, Math.round(SS_HEIGHTS[type.shape] / 2)) + 'px';
+                item.appendChild(swatch);
+                appendTypeName(item, code, true);
+                host.appendChild(item);
+            });
+        }
+
+        // One track per chain, residues left to right in sequence order, wrapped onto
+        // extra rows when a chain is too long for the card width.
+        function makeSecStructMap(data) {
+            var host = document.getElementById('secStructMap');
+            host.textContent = '';
+            var residues = data.residues;
+            var segs = data.segmentList;
+            var width = host.clientWidth || 900;
+
+            var chains = [];
+            for (var i = 0; i < residues.length; i++) {
+                var last = chains[chains.length - 1];
+                if (!last || last.chain !== residues[i].chainId) chains.push({ chain: residues[i].chainId, i0: i, i1: i });
+                else last.i1 = i;
             }
-            
+            var longest = 0;
+            chains.forEach(function (c) { longest = Math.max(longest, c.i1 - c.i0 + 1); });
+
+            // Same scale for every chain; rows are balanced rather than leaving a short tail
+            var maxPerRow = Math.max(50, Math.floor(width / SS_MIN_PX_PER_RESIDUE));
+            var perRow = Math.ceil(longest / Math.ceil(longest / maxPerRow) / 10) * 10;
+            var pxPerRes = width / perRow;
+            var labelStep = pxPerRes * 10 >= 36 ? 10 : (pxPerRes * 20 >= 36 ? 20 : 50);
+
+            chains.forEach(function (ch) {
+                var n = ch.i1 - ch.i0 + 1;
+                var chainName = (ch.chain === undefined ? '' : String(ch.chain).trim());
+                var block = el('div', 'ss-chain');
+                var title = el('div', 'ss-chain-title');
+                title.appendChild(el('strong', '', ch.chain === undefined ? 'Sequence' : ('Chain ' + chainName).trim()));
+                title.appendChild(el('span', '', ' residues ' + residueLabel(residues[ch.i0]) + '–' + residueLabel(residues[ch.i1]) + ' (' + n + ')'));
+                block.appendChild(title);
+
+                for (var r0 = ch.i0; r0 <= ch.i1; r0 += perRow) {
+                    var r1 = Math.min(r0 + perRow - 1, ch.i1);
+                    var count = r1 - r0 + 1;
+                    var row = el('div', 'ss-row');
+                    row.style.width = (count / perRow * 100) + '%';
+
+                    var track = el('div', 'ss-track');
+                    for (var s = 0; s < segs.length; s++) {
+                        var seg = segs[s];
+                        if (seg.i1 < r0 || seg.i0 > r1) continue;
+                        var a = Math.max(seg.i0, r0);
+                        var b = Math.min(seg.i1, r1);
+                        var type = SS_TYPES[seg.type] || SS_TYPES.C;
+                        var h = SS_HEIGHTS[type.shape];
+                        var piece = el('div', 'ss-seg');
+                        piece.setAttribute('data-index', s);
+                        piece.style.left = ((a - r0) / count * 100) + '%';
+                        piece.style.width = 'calc(' + ((b - a + 1) / count * 100) + '% - 1px)';
+                        piece.style.height = h + 'px';
+                        piece.style.top = ((SS_TRACK_HEIGHT - h) / 2) + 'px';
+                        piece.style.background = type.color;
+                        if (type.shape === 'strand') {
+                            // arrowhead at the C-terminal end, when there is room for one
+                            var roomForArrow = (b === seg.i1) && ((b - a + 1) * pxPerRes >= 14);
+                            piece.className += roomForArrow ? ' ss-arrow' : ' ss-strand-body';
+                        } else if (type.shape === 'helix') {
+                            piece.style.borderRadius = (a === seg.i0 ? '4px' : '0') + ' ' + (b === seg.i1 ? '4px 4px' : '0 0') + ' ' + (a === seg.i0 ? '4px' : '0');
+                        }
+                        track.appendChild(piece);
+                    }
+                    row.appendChild(track);
+
+                    var axis = el('div', 'ss-axis');
+                    var seen = {};
+                    for (var k = r0; k <= r1; k++) {
+                        var num = residues[k].resNum;
+                        if (num % 10 !== 0 || seen[num]) continue;
+                        seen[num] = true;
+                        var tick = el('span', 'ss-tick');
+                        tick.style.left = ((k - r0 + 0.5) / count * 100) + '%';
+                        if (num % labelStep === 0) tick.appendChild(el('span', 'ss-tick-label', String(num)));
+                        axis.appendChild(tick);
+                    }
+                    row.appendChild(axis);
+                    block.appendChild(row);
+                }
+                host.appendChild(block);
+            });
+
+            host.onpointermove = function (e) {
+                var piece = e.target && e.target.closest ? e.target.closest('.ss-seg') : null;
+                if (!piece) { hideSSTip(); return; }
+                showSSTip(segs[parseInt(piece.getAttribute('data-index'), 10)], e.clientX, e.clientY);
+            };
+            host.onpointerleave = hideSSTip;
+        }
+
+        var ssTip = null;
+
+        function showSSTip(seg, x, y) {
+            if (!seg) return;
+            if (!ssTip) {
+                ssTip = el('div', 'ss-tip');
+                document.body.appendChild(ssTip);
+            }
+            var type = SS_TYPES[seg.type] || SS_TYPES.C;
+            ssTip.textContent = '';
+            var top = el('div', 'ss-tip-value');
+            top.appendChild(el('strong', '', segmentRange(seg)));
+            top.appendChild(el('span', '', ' · ' + seg.length + (seg.length === 1 ? ' residue' : ' residues')));
+            var bottom = el('div', 'ss-tip-type');
+            var key = el('span', 'ss-key');
+            key.style.background = type.color;
+            bottom.appendChild(key);
+            appendTypeName(bottom, seg.type, true);
+            ssTip.appendChild(top);
+            ssTip.appendChild(bottom);
+            ssTip.style.display = 'block';
+            var w = ssTip.offsetWidth;
+            ssTip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - w - 8)) + 'px';
+            ssTip.style.top = (y + 18) + 'px';
+        }
+
+        function hideSSTip() {
+            if (ssTip) ssTip.style.display = 'none';
+        }
+
+        // Every segment in sequence order: the same data as the map, readable without hovering
+        function makeSegmentTable(data) {
+            var segs = data.segmentList;
+            var showChain = segs.some(function (s) { return s.chain !== undefined; });
+            var h = '<h4 style="margin-top: 24px;">Segments in sequence order <span style="font-weight: 400; color: #64748b; font-size: 0.9em;">(' + segs.length + ')</span></h4>';
+            h += '<div class="ss-table-wrap"><table><tr><th>#</th><th>Type</th>';
+            if (showChain) h += '<th>Chain</th>';
+            h += '<th>Position</th><th>Length</th><th>Charged</th><th>+</th><th>-</th><th>% Charged</th></tr>';
+            for (var i = 0; i < segs.length; i++) {
+                var s = segs[i];
+                var type = SS_TYPES[s.type] || SS_TYPES.C;
+                h += '<tr><td>' + (i + 1) + '</td>';
+                h += '<td><span class="ss-key" style="background: ' + type.color + ';"></span>' + (s.type === 'G' ? '3<sub>10</sub>-Helix' : type.name) + '</td>';
+                if (showChain) h += '<td>' + escapeHtml(s.chain) + '</td>';
+                h += '<td>' + escapeHtml(s.start) + '-' + escapeHtml(s.end) + '</td><td>' + s.length + '</td>';
+                h += '<td>' + s.charged + '</td><td>' + s.positive + '</td><td>' + s.negative + '</td><td>' + s.chargedPercent + '%</td></tr>';
+            }
+            h += '</table></div>';
             document.getElementById('secStructTable').innerHTML = h;
         }
-        
+
+        // The number of residues per row depends on the card width
+        var ssResizeTimer = null;
+        window.addEventListener('resize', function () {
+            clearTimeout(ssResizeTimer);
+            ssResizeTimer = setTimeout(function () {
+                if (currentData && currentData.segmentList &&
+                    document.getElementById('secStructCard').style.display !== 'none') {
+                    makeSecStructMap(currentData);
+                }
+            }, 150);
+        });
+
         function make3D(pdbData) {
             var element = document.getElementById('viewer');
             if (viewer) {
                 viewer.clear();
             }
-            
-            viewer = $3Dmol.createViewer(element, {backgroundColor: 'black'});
+
+            viewer = $3Dmol.createViewer(element, { backgroundColor: 'black' });
             viewer.addModel(pdbData, 'pdb');
-            viewer.setStyle({}, {cartoon: {color: 'spectrum'}});
+            viewer.setStyle({}, { cartoon: { color: 'spectrum' } });
             viewer.zoomTo();
             viewer.render();
         }
-        
+
         function setStyle(style) {
             if (!viewer) return;
             viewer.setStyle({}, {});
-            
+
             if (style === 'cartoon') {
-                viewer.setStyle({}, {cartoon: {color: 'spectrum'}});
+                viewer.setStyle({}, { cartoon: { color: 'spectrum' } });
             } else if (style === 'stick') {
-                viewer.setStyle({}, {stick: {colorscheme: 'chainHetatm'}});
+                viewer.setStyle({}, { stick: { colorscheme: 'chainHetatm' } });
             } else if (style === 'sphere') {
-                viewer.setStyle({}, {sphere: {colorscheme: 'chainHetatm'}});
+                viewer.setStyle({}, { sphere: { colorscheme: 'chainHetatm' } });
             } else if (style === 'line') {
-                viewer.setStyle({}, {line: {colorscheme: 'chainHetatm'}});
+                viewer.setStyle({}, { line: { colorscheme: 'chainHetatm' } });
             } else if (style === 'surface') {
                 viewer.addSurface($3Dmol.SurfaceType.VDW, {
                     opacity: 0.8,
                     colorscheme: 'whiteCarbon'
                 });
             }
-            
+
             viewer.render();
         }
-        
+
         function toggleSurface() {
             if (!viewer) return;
-            
+
             if (surfaceShown) {
                 viewer.removeAllSurfaces();
                 surfaceShown = false;
@@ -1099,17 +1594,19 @@
             }
             viewer.render();
         }
-        
+
         function resetView() {
             if (!viewer) return;
             viewer.zoomTo();
             viewer.render();
         }
-        
+
         function showError(msg) {
-            document.getElementById('results').innerHTML = '<div class="error"><strong>Error:</strong> ' + msg + '</div>';
-            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('errorBox').innerHTML = '<div class="error"><strong>Error:</strong> ' + msg + '</div>';
+            document.getElementById('errorBox').style.display = 'block';
         }
     </script>
 </body>
+
 </html>
