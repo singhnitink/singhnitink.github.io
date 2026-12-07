@@ -58,6 +58,29 @@
             font-weight: 400;
         }
 
+        .citation {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 14px 16px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .citation strong {
+            color: #e2e8f0;
+        }
+
+        .citation a {
+            color: #5eead4;
+            text-decoration: none;
+        }
+
+        .citation a:hover {
+            text-decoration: underline;
+        }
+
         .input-section {
             padding: 32px 40px;
             background: #f8f9fa;
@@ -432,6 +455,15 @@
             margin-top: 4px;
         }
 
+        footer a {
+            color: #5eead4;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 900px) {
             .result-grid {
                 grid-template-columns: 1fr;
@@ -457,6 +489,12 @@
         <header>
             <h1>Protein Structure & Sequence Analyser (Advanced)</h1>
             <p>Protein secondary structure assignment</p>
+            <div class="citation">
+                <strong>Citation:</strong> Singh, N. K., Agarwal, M., &amp; Radhakrishna, M. (2024).
+                Statistical analysis of the unique characteristics of secondary structures in proteins.
+                <em>Computational Biology and Chemistry</em>, 113, 108237.
+                <a href="https://www.sciencedirect.com/science/article/pii/S1476927124002251" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.compbiolchem.2024.108237</a>
+            </div>
         </header>
 
         <div class="input-section">
@@ -528,7 +566,11 @@
     </div>
 
     <footer>
-        <p>Protein Structure and Sequence Analyser | Developed by Nitin Kumar Singh</p>
+        <p>Protein Structure and Sequence Analyser | Developed by Nitin Kumar Singh, Manish Agarwal, and Mithun Radhakrishna</p>
+        <p style="margin-top: 10px;">
+            <a href="https://www.sciencedirect.com/science/article/pii/S1476927124002251" target="_blank" rel="noopener noreferrer">📄 Read the Paper</a> |
+            Indian Institute of Technology Gandhinagar
+        </p>
     </footer>
 
     <script>
